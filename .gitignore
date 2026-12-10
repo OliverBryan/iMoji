@@ -1,0 +1,11 @@
+.env
+*.json
+
+# unused but kept for now
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
