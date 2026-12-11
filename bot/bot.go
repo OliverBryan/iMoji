@@ -44,11 +44,7 @@ func Run() {
 	}
 }
 
-func messageCreate(s *discordgo.Session, m *discordgo.MessageCreate) {
-	if !strings.Contains(strings.ToLower(m.Content), "im") || rand.IntN(4) < 3 {
-		return
-	}
-
+func sendiM(s *discordgo.Session, m *discordgo.MessageCreate, msg string) {
 	file, err := os.Open("./images/iM.png")
 	if err != nil {
 		log.Printf("Error open images/iM.png: %v", err)
@@ -57,7 +53,7 @@ func messageCreate(s *discordgo.Session, m *discordgo.MessageCreate) {
 	defer file.Close()
 
 	data := &discordgo.MessageSend{
-		Content: "iM mentioned.",
+		Content: msg,
 		Files: []*discordgo.File{
 			{
 				Name:        "iM.png",
@@ -70,5 +66,13 @@ func messageCreate(s *discordgo.Session, m *discordgo.MessageCreate) {
 	_, err = s.ChannelMessageSendComplex(m.ChannelID, data)
 	if err != nil {
 		log.Printf("Error sending iM: %v", err)
+	}
+}
+
+func messageCreate(s *discordgo.Session, m *discordgo.MessageCreate) {
+	if strings.Contains(strings.ToLower(m.Content), "im") && rand.IntN(4) >= 3 {
+		sendiM(s, m, "iM mentioned.")
+	} else if strings.Contains(strings.ToLower(m.Content), "anubis") && rand.IntN(4) >= 3 {
+		sendiM(s, m, "they used to call it iMubis.")
 	}
 }
