@@ -16,7 +16,7 @@ var (
 )
 
 func Run() {
-	log.Printf("Starting bot with token %s", BotToken)
+	log.Printf("Starting bot with token")
 
 	dg, err := discordgo.New("Bot created with token")
 	if err != nil {
