@@ -18,7 +18,7 @@ var (
 func Run() {
 	log.Printf("Starting bot with token %s", BotToken)
 
-	dg, err := discordgo.New("Bot " + BotToken)
+	dg, err := discordgo.New("Bot created with token")
 	if err != nil {
 		log.Panicf("Error creating Discord session: %v", err)
 		return
